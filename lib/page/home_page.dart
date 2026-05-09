@@ -52,7 +52,6 @@ class HomePage extends StatelessWidget {
           gridData: FlGridData(show: false),
           titlesData: FlTitlesData(show: true),
           borderData: FlBorderData(show: false),
-
           lineBarsData: [
             LineChartBarData(
               isCurved: true,
@@ -62,7 +61,10 @@ class HomePage extends StatelessWidget {
               belowBarData: BarAreaData(
                 show: true,
                 gradient: LinearGradient(
-                  colors: [Colors.orange.withOpacity(0.4), Colors.transparent],
+                  colors: [
+                    Colors.orange.withValues(alpha: 0.4), // ✅ Direvisi
+                    Colors.transparent,
+                  ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
@@ -80,7 +82,6 @@ class HomePage extends StatelessWidget {
                 FlSpot(9, 17),
               ],
             ),
-
             LineChartBarData(
               isCurved: true,
               color: Colors.purple,
@@ -89,7 +90,10 @@ class HomePage extends StatelessWidget {
               belowBarData: BarAreaData(
                 show: true,
                 gradient: LinearGradient(
-                  colors: [Colors.purple.withOpacity(0.4), Colors.transparent],
+                  colors: [
+                    Colors.purple.withValues(alpha: 0.4), // ✅ Direvisi
+                    Colors.transparent,
+                  ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
@@ -196,7 +200,6 @@ class HomePage extends StatelessWidget {
                 dashboardCard("Visitors", "65", Colors.red, Icons.pie_chart),
               ],
             ),
-
             realChart(),
             realMap(),
             chatBox(),

@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'forum_page.dart';
 
 class ListPertemuanPage extends StatelessWidget {
-  final List<Map<String, String>> data = [
+  const ListPertemuanPage({super.key}); // ✅ Ditambahkan
+
+  final List<Map<String, String>> data = const [
+    // ✅ Ditambahkan const
     {"title": "Pertemuan 1", "subtitle": "Pengenalan Android"},
     {"title": "Pertemuan 2", "subtitle": "Widget & Button"},
     {"title": "Pertemuan 3", "subtitle": "Activity & Intent"},
@@ -16,19 +19,29 @@ class ListPertemuanPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Pertemuan 5"),
-        backgroundColor: Color.fromARGB(255, 62, 154, 117),
+        title: const Text("Pertemuan 5"), // ✅ Ditambahkan const
+        backgroundColor: const Color.fromARGB(
+          255,
+          62,
+          154,
+          117,
+        ), // ✅ Ditambahkan const
       ),
       body: ListView.builder(
         itemCount: data.length,
         itemBuilder: (context, index) {
           return Card(
-            margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            margin: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 5,
+            ), // ✅ Ditambahkan const
             child: ListTile(
-              leading: Icon(Icons.menu),
+              leading: const Icon(Icons.menu), // ✅ Ditambahkan const
               title: Text(data[index]["title"]!),
               subtitle: Text(data[index]["subtitle"]!),
-              trailing: Icon(Icons.arrow_forward_ios),
+              trailing: const Icon(
+                Icons.arrow_forward_ios,
+              ), // ✅ Ditambahkan const
               onTap: () {
                 Navigator.push(
                   context,

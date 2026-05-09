@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'form_page.dart';
 
 // ================== MODEL BOOK ==================
 class Book {
@@ -29,7 +30,6 @@ class _ForumPageState extends State<ForumPage> {
     Book(name: "Buku Pemrograman", price: 70000),
   ];
 
-  // ================== TOTAL ==================
   int get totalHarga {
     return books
         .where((b) => b.isSelected)
@@ -40,66 +40,6 @@ class _ForumPageState extends State<ForumPage> {
     return books.where((b) => b.isSelected).length;
   }
 
-  // ================== CHECKOUT ==================
-  void showCheckout() {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        title: const Text("Rincian Pesanan"),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ...books
-                .where((b) => b.isSelected)
-                .map((b) => Text("${b.name} - Rp ${b.price}"))
-                .toList(),
-            const SizedBox(height: 10),
-            Text("Total Item: $totalItem"),
-            Text("Total Harga: Rp $totalHarga"),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              showSuccess();
-            },
-            child: const Text("Bayar"),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ================== SUCCESS ==================
-  void showSuccess() {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        title: const Text("Sukses"),
-        content: const Text("Pembayaran telah selesai ✅"),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-
-              // reset pilihan
-              setState(() {
-                for (var b in books) {
-                  b.isSelected = false;
-                }
-              });
-            },
-            child: const Text("OK"),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ================== UI ==================
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -107,7 +47,6 @@ class _ForumPageState extends State<ForumPage> {
       appBar: AppBar(
         title: Text(widget.title),
         backgroundColor: const Color.fromARGB(255, 14, 125, 204),
-        elevation: 0,
         centerTitle: true,
       ),
       body: Padding(
@@ -115,16 +54,12 @@ class _ForumPageState extends State<ForumPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // HEADER
             Text(
               widget.title,
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 5),
-            Text(
-              widget.subtitle,
-              style: const TextStyle(color: Color.fromARGB(255, 155, 124, 217)),
-            ),
+            Text(widget.subtitle, style: const TextStyle(color: Colors.purple)),
 
             const SizedBox(height: 20),
 
@@ -135,7 +70,7 @@ class _ForumPageState extends State<ForumPage> {
 
             const SizedBox(height: 10),
 
-            // LIST PRODUK
+            // LIST BUKU
             Expanded(
               child: ListView.builder(
                 itemCount: books.length,
@@ -146,32 +81,21 @@ class _ForumPageState extends State<ForumPage> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
-                    elevation: 3,
-                    margin: const EdgeInsets.symmetric(vertical: 6),
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: const Color.fromARGB(
-                          255,
-                          69,
-                          111,
-                          226,
-                        ),
+                        backgroundColor: Colors.blue,
                         child: Text(
                           book.name[0],
                           style: const TextStyle(color: Colors.white),
                         ),
                       ),
-                      title: Text(
-                        book.name,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
+                      title: Text(book.name),
                       subtitle: Text("Rp ${book.price}"),
                       trailing: Checkbox(
-                        activeColor: const Color.fromARGB(255, 190, 9, 148),
                         value: book.isSelected,
                         onChanged: (value) {
                           setState(() {
-                            book.isSelected = value ?? false;
+                            book.isSelected = value!;
                           });
                         },
                       ),
@@ -181,19 +105,12 @@ class _ForumPageState extends State<ForumPage> {
               ),
             ),
 
-            // SUMMARY
+            // TOTAL
             Container(
               padding: const EdgeInsets.all(15),
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 59, 125, 225),
+                color: Colors.blue,
                 borderRadius: BorderRadius.circular(15),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 5,
-                    offset: Offset(0, 3),
-                  ),
-                ],
               ),
               child: Column(
                 children: [
@@ -201,21 +118,11 @@ class _ForumPageState extends State<ForumPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [const Text("Total Item"), Text("$totalItem")],
                   ),
-                  const SizedBox(height: 5),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        "Total Harga",
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      Text(
-                        "Rp $totalHarga",
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Color.fromARGB(255, 247, 247, 248),
-                        ),
-                      ),
+                      const Text("Total Harga"),
+                      Text("Rp $totalHarga"),
                     ],
                   ),
                 ],
@@ -224,22 +131,21 @@ class _ForumPageState extends State<ForumPage> {
 
             const SizedBox(height: 10),
 
-            // BUTTON BAYAR
+            // BUTTON NAVIGASI KE FORM
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 61, 223, 16),
+                  backgroundColor: Colors.green,
                   padding: const EdgeInsets.symmetric(vertical: 15),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
                 ),
-                onPressed: totalItem == 0 ? null : showCheckout,
-                child: const Text(
-                  "Bayar Sekarang",
-                  style: TextStyle(fontSize: 16),
-                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const FormPage()),
+                  );
+                },
+                child: const Text("Isi Form Data"),
               ),
             ),
           ],
